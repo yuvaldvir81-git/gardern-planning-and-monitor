@@ -41,6 +41,8 @@ export const starterTrays = pgTable("starter_trays", {
   location: text("location"),
   seedSource: text("seed_source"),
   notes: text("notes"),
+  /** Set when the tray is marked as used up/empty — it then shows under "Past trays". Null = active. */
+  archivedAt: timestamp("archived_at"),
   createdAt: timestamp("created_at").notNull().defaultNow(),
   updatedAt: timestamp("updated_at").notNull().defaultNow(),
 });

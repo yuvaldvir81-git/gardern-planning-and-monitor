@@ -1,6 +1,6 @@
 "use server";
 
-import { and, eq, inArray } from "drizzle-orm";
+import { and, eq, inArray, isNull } from "drizzle-orm";
 import { getDb } from "@/db";
 import { plantStarters, starterTrays, seedTypes } from "@/db/schema";
 import { requireUserId } from "./actions";
@@ -52,10 +52,14 @@ export async function getReplantSchedule(): Promise<ReplantScheduleEntry[]> {
       status: plantStarters.status,
     })
     .from(plantStarters)
+    // Left join so standalone starters (no tray) stay in; starters in a tray
+    // marked as used up are left out — whatever is still "seed" there never came up.
+    .leftJoin(starterTrays, eq(plantStarters.trayId, starterTrays.id))
     .where(
       and(
         eq(plantStarters.userId, userId),
-        inArray(plantStarters.status, ["seed", "germinating", "seedling"])
+        inArray(plantStarters.status, ["seed", "germinating", "seedling"]),
+        isNull(starterTrays.archivedAt)
       )
     );
 

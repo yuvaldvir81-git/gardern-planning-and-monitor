@@ -327,6 +327,21 @@ export async function updateTrayCells(trayId: string, changes: TrayCellChange[])
   return { updated, created: toCreate.length };
 }
 
+/** Moves a used-up tray to "Past trays" (or back). Reversible, and keeps every starter and growth log intact — unlike deleteTray. */
+export async function setTrayArchived(id: string, archived: boolean) {
+  const userId = await requireUserId();
+  const db = getDb();
+
+  await db
+    .update(starterTrays)
+    .set({ archivedAt: archived ? new Date() : null, updatedAt: new Date() })
+    .where(and(eq(starterTrays.id, id), eq(starterTrays.userId, userId)));
+
+  revalidatePath(`/starters/trays/${id}`);
+  revalidatePath("/starters");
+  revalidatePath("/");
+}
+
 export async function deleteTray(id: string) {
   const userId = await requireUserId();
   const db = getDb();

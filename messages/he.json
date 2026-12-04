@@ -111,7 +111,9 @@
   },
   "traysSection": {
     "heading": "מגשים",
-    "summary": "{rows} × {cols} — {count, plural, one {שתיל #} other {# שתילים}}"
+    "summary": "{rows} × {cols} — {count, plural, one {שתיל #} other {# שתילים}}",
+    "noActive": "אין מגשים פעילים — כל המגשים סומנו כמנוצלים.",
+    "pastHeading": "מגשים קודמים ({count})"
   },
   "replantWidget": {
     "title": "סדר השתלה",
@@ -139,7 +141,13 @@
     "editCells": "עריכת תאים",
     "gridHint": "לחצו על תא מלא כדי לפתוח את יומן הגידול שלו, או על תא ריק כדי להוסיף בו זרע. לתאים עם נקודה יש מידע על הזרע — העבירו עכבר כדי לראות אותו.",
     "toastDeleted": "המגש נמחק",
-    "toastDeleteFailed": "מחיקת המגש נכשלה"
+    "toastDeleteFailed": "מחיקת המגש נכשלה",
+    "markUsed": "סמן כמנוצל",
+    "restore": "החזר לפעילים",
+    "archivedOn": "מגש קודם · נוצל ב-{date}",
+    "toastArchived": "המגש הועבר למגשים קודמים",
+    "toastRestored": "המגש פעיל שוב",
+    "toastArchiveFailed": "לא ניתן לעדכן את המגש"
   },
   "trayEdit": {
     "title": "עריכת מגש",
@@ -418,8 +426,8 @@
     "plusThisWeek": "+{count} נוספים השבוע",
     "inGround": "באדמה",
     "harvestedCount": "{count} נקטפו",
-    "trays": "מגשים",
-    "cellsFilled": "{filled} מתוך {cells} תאים מלאים",
+    "trays": "מגשים פעילים",
+    "cellsFilled": "{filled} מתוך {cells} תאים מלאים{past, plural, =0 {} other { · # קודמים}}",
     "byStatus": "שתילים לפי סטטוס",
     "goToTrays": "מגשים",
     "noStarters": "אין שתילים עדיין.",

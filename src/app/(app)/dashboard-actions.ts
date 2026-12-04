@@ -1,7 +1,7 @@
 "use server";
 
 import * as turf from "@turf/turf";
-import { count, desc, eq, inArray, isNotNull, and } from "drizzle-orm";
+import { count, desc, eq, inArray, isNull, and } from "drizzle-orm";
 import { getDb } from "@/db";
 import {
   gardens,
@@ -52,13 +52,14 @@ export async function getDashboardStats() {
         .where(eq(plantStarters.userId, userId))
         .groupBy(plantStarters.status),
       db
-        .select({ rows: starterTrays.rows, cols: starterTrays.cols })
+        .select({ rows: starterTrays.rows, cols: starterTrays.cols, archivedAt: starterTrays.archivedAt })
         .from(starterTrays)
         .where(eq(starterTrays.userId, userId)),
       db
         .select({ count: count() })
         .from(plantStarters)
-        .where(and(eq(plantStarters.userId, userId), isNotNull(plantStarters.trayId))),
+        .innerJoin(starterTrays, eq(plantStarters.trayId, starterTrays.id))
+        .where(and(eq(plantStarters.userId, userId), isNull(starterTrays.archivedAt))),
       db
         .select({ metadataGeneratedAt: seedTypes.metadataGeneratedAt })
         .from(seedTypes)
@@ -103,6 +104,7 @@ export async function getDashboardStats() {
   >;
   for (const row of statusRows) byStatus[row.status] = row.count;
   const totalStarters = statusRows.reduce((sum, r) => sum + r.count, 0);
+  const activeTrays = trays.filter((t) => t.archivedAt === null);
 
   const gardenSummaries: GardenSummary[] = userGardens.map((g) => {
     const own = shapes.filter((s) => s.gardenId === g.id);
@@ -130,8 +132,9 @@ export async function getDashboardStats() {
       byStatus,
     },
     trays: {
-      count: trays.length,
-      cells: trays.reduce((sum, t) => sum + t.rows * t.cols, 0),
+      count: activeTrays.length,
+      past: trays.length - activeTrays.length,
+      cells: activeTrays.reduce((sum, t) => sum + t.rows * t.cols, 0),
       filled: trayFill[0]?.count ?? 0,
     },
     seedTypes: {

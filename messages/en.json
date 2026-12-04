@@ -111,7 +111,9 @@
   },
   "traysSection": {
     "heading": "Trays",
-    "summary": "{rows} × {cols} — {count, plural, one {# starter} other {# starters}}"
+    "summary": "{rows} × {cols} — {count, plural, one {# starter} other {# starters}}",
+    "noActive": "No active trays — every tray is marked as used.",
+    "pastHeading": "Past trays ({count})"
   },
   "replantWidget": {
     "title": "Replant order",
@@ -139,7 +141,13 @@
     "editCells": "Edit cells",
     "gridHint": "Click a filled cell to open its growth log, or an empty one to add a seed there. Cells with a dot have seed metadata — hover to see it.",
     "toastDeleted": "Tray deleted",
-    "toastDeleteFailed": "Failed to delete tray"
+    "toastDeleteFailed": "Failed to delete tray",
+    "markUsed": "Mark as used",
+    "restore": "Move back to active",
+    "archivedOn": "Past tray · used up on {date}",
+    "toastArchived": "Tray moved to past trays",
+    "toastRestored": "Tray is active again",
+    "toastArchiveFailed": "Couldn't update the tray"
   },
   "trayEdit": {
     "title": "Edit tray",
@@ -418,8 +426,8 @@
     "plusThisWeek": "+{count} more this week",
     "inGround": "In the ground",
     "harvestedCount": "{count} harvested",
-    "trays": "Trays",
-    "cellsFilled": "{filled} of {cells} cells filled",
+    "trays": "Active trays",
+    "cellsFilled": "{filled} of {cells} cells filled{past, plural, =0 {} other { · # past}}",
     "byStatus": "Starters by status",
     "goToTrays": "Trays",
     "noStarters": "No starters yet.",

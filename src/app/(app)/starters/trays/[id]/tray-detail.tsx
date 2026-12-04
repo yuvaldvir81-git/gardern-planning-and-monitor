@@ -2,8 +2,8 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { useTranslations } from "next-intl";
-import { Pencil, Trash2 } from "lucide-react";
+import { useFormatter, useTranslations } from "next-intl";
+import { Archive, ArchiveRestore, Pencil, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -19,7 +19,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { TrayGrid } from "../../tray-grid";
-import { deleteTray, updateTray, updateTraySize } from "../actions";
+import { deleteTray, setTrayArchived, updateTray, updateTraySize } from "../actions";
 import { TrayEditDialog } from "./tray-edit-dialog";
 import { EditableTrayGrid } from "./editable-tray-grid";
 import { AddCellDialog } from "./add-cell-dialog";
@@ -43,6 +43,7 @@ export function TrayDetail({
   const router = useRouter();
   const t = useTranslations("trayDetail");
   const tCommon = useTranslations("common");
+  const format = useFormatter();
   const [isEditingCells, setIsEditingCells] = useState(false);
   const [addPosition, setAddPosition] = useState<{ rowIndex: number; colIndex: number } | null>(
     null
@@ -55,6 +56,16 @@ export function TrayDetail({
       router.push("/starters");
     } catch {
       toast.error(t("toastDeleteFailed"));
+    }
+  }
+
+  async function handleArchive(archived: boolean) {
+    try {
+      await setTrayArchived(tray.id, archived);
+      toast.success(archived ? t("toastArchived") : t("toastRestored"));
+      router.refresh();
+    } catch {
+      toast.error(t("toastArchiveFailed"));
     }
   }
 
@@ -71,8 +82,22 @@ export function TrayDetail({
             <p className="mt-1 text-sm text-muted-foreground">
               {t("summary", { rows: tray.rows, cols: tray.cols, count: filledCount })}
             </p>
+            {tray.archivedAt && (
+              <p className="mt-2 inline-flex items-center gap-1.5 rounded-md bg-muted px-2 py-1 text-xs text-muted-foreground">
+                <Archive className="h-3.5 w-3.5" />
+                {t("archivedOn", { date: format.dateTime(tray.archivedAt, { dateStyle: "medium" }) })}
+              </p>
+            )}
           </div>
-          <div className="flex items-center gap-1">
+          <div className="flex flex-wrap items-center justify-end gap-1">
+            <Button variant="outline" size="sm" onClick={() => handleArchive(!tray.archivedAt)}>
+              {tray.archivedAt ? (
+                <ArchiveRestore className="h-4 w-4" />
+              ) : (
+                <Archive className="h-4 w-4" />
+              )}
+              {tray.archivedAt ? t("restore") : t("markUsed")}
+            </Button>
             <TrayEditDialog
               tray={tray}
               minRows={minRows}

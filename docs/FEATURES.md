@@ -49,6 +49,11 @@ individual cells only need a seed name.
   starter: `updateTraySize()` computes the highest occupied row/column and rejects a
   size below that, so this can't silently orphan a starter's growth log.
 - Deleting a tray cascades to its starters and their growth logs.
+- **Past trays**: "Mark as used" on the tray detail page sets `starter_trays.archived_at`
+  instead of deleting anything. On `/starters`, those trays move into a collapsed
+  "Past trays" section (most recently used up first), and they stay fully viewable and
+  editable. "Move back to active" clears the flag. Starters in a past tray are left out
+  of the replant order, and the dashboard counts only active trays.
 
 ## Import from a spreadsheet
 

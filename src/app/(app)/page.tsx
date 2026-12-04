@@ -57,7 +57,7 @@ export default async function DashboardPage() {
         <StatTile
           label={t("trays")}
           value={stats.trays.count}
-          hint={t("cellsFilled", { filled: stats.trays.filled, cells: stats.trays.cells })}
+          hint={t("cellsFilled", { filled: stats.trays.filled, cells: stats.trays.cells, past: stats.trays.past })}
         />
       </section>
 
