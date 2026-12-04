@@ -6,7 +6,10 @@
   "nav": {
     "appName": "Garden Planning & Monitoring",
     "seedBank": "Seed bank",
-    "settings": "Settings"
+    "settings": "Settings",
+    "dashboard": "Dashboard",
+    "trays": "Trays",
+    "gardenPlan": "Garden plan"
   },
   "common": {
     "cancel": "Cancel",
@@ -315,12 +318,10 @@
     "toastReadError": "Couldn't read that file"
   },
   "garden": {
-    "navLink": "Garden plan",
     "listTitle": "Garden plans",
     "newGarden": "New garden",
     "emptyTitle": "No gardens yet.",
     "emptyDescription": "Create one to start mapping out beds, trees, and sun exposure.",
-    "backToStarters": "Back to starters",
     "backToGardens": "Back to garden plans",
     "deleteAriaLabel": "Delete garden",
     "deleteTitle": "Delete this garden?",
@@ -403,11 +404,43 @@
     "toastOverlayError": "Couldn't update the plan image"
   },
   "settings": {
-    "backToStarters": "Back to starters",
     "title": "Settings",
     "languageLabel": "Language",
     "english": "English",
     "hebrew": "עברית",
     "saveError": "Couldn't save your language preference"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "startersInTrays": "Starters in trays",
+    "ofTotal": "of {total} tracked",
+    "readyToTransplant": "Ready to transplant",
+    "plusThisWeek": "+{count} more this week",
+    "inGround": "In the ground",
+    "harvestedCount": "{count} harvested",
+    "trays": "Trays",
+    "cellsFilled": "{filled} of {cells} cells filled",
+    "byStatus": "Starters by status",
+    "goToTrays": "Trays",
+    "noStarters": "No starters yet.",
+    "nextToTransplant": "Next to transplant",
+    "fullSchedule": "Full schedule",
+    "nothingScheduled": "Nothing with transplant timing yet.",
+    "gardensTitle": "Gardens",
+    "goToGarden": "Garden plans",
+    "noGardens": "No gardens mapped yet.",
+    "totalArea": "Total area",
+    "noBoundary": "No boundary",
+    "vegetablePlots": "{count, plural, one {# vegetable plot} other {# vegetable plots}}",
+    "greenPatches": "Green patches",
+    "treesLabel": "Trees",
+    "areaM2": "{value} m²",
+    "recentGrowth": "Recent growth log",
+    "noGrowthEntries": "No growth entries logged yet.",
+    "heightCm": "{value} cm",
+    "seedBankTitle": "Seed bank",
+    "goToSeedBank": "Seed bank",
+    "seedTypes": "Seed types",
+    "missingMetadata": "Missing seed info"
   }
 }

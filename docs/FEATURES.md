@@ -1,5 +1,20 @@
 # Features
 
+## App layout & dashboard
+
+Every signed-in page lives under the `src/app/(app)/` route group (the folder name
+doesn't appear in URLs), whose layout renders a shared top nav: **Dashboard** (`/`),
+**Trays** (`/starters`), **Garden plan** (`/garden`), **Seed bank**, and **Settings**.
+
+`/` is the dashboard, the app's landing page. It shows live stats from
+`getDashboardStats()` in `src/app/(app)/dashboard-actions.ts`: starters in trays, how
+many are ready to transplant now or this week (from the replant schedule), how many
+are in the ground or harvested, tray cell occupancy, a per-status breakdown, the next
+five starters to transplant, a card per garden (boundary area, vegetable plot and green
+patch area in m² via `turf.area`, tree count), the latest growth-log entries, and how
+many seed types still lack generated metadata. Like the replant widget, nothing is
+cached.
+
 ## Plant starters
 
 A plant starter is a single seed/seedling being tracked. Each has a name, species,
@@ -101,7 +116,7 @@ notes). Each row has a Generate/
 Regenerate action (sparkle icon) that calls `anthropic/claude-sonnet-5` through the
 Vercel AI Gateway with a Zod-validated structured-output schema
 (`generatedMetadataSchema` in
-[`src/app/starters/seed-types/actions.ts`](../src/app/starters/seed-types/actions.ts))
+[`src/app/(app)/starters/seed-types/actions.ts`](<../src/app/(app)/starters/seed-types/actions.ts>))
 to fill in that one seed type from general horticultural knowledge — the model
 returns `null` for anything it isn't confident about rather than guessing. A header
 button generates every seed type that's never been generated in one pass
@@ -118,7 +133,7 @@ for local dev, so no separate `AI_GATEWAY_API_KEY` was needed.
 
 `/starters` shows a "Replant order" card (above the tray grid) listing every
 not-yet-transplanted starter (status `seed`/`germinating`/`seedling`), soonest-to-move
-first — see [`src/app/starters/replant-schedule-actions.ts`](../src/app/starters/replant-schedule-actions.ts).
+first — see [`src/app/(app)/starters/replant-schedule-actions.ts`](<../src/app/(app)/starters/replant-schedule-actions.ts>).
 Readiness is `date_planted + seed_types.days_to_transplant_min/max`, so it depends on
 that seed type having transplant-timing metadata generated (same AI agent as
 germination/maturity, above) — starters whose seed type has no data sort to the bottom

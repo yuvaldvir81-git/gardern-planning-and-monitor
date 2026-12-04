@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getReplantSchedule, type ReplantScheduleEntry } from "./replant-schedule-actions";
 
-function ReadyBadge({
+export function ReadyBadge({
   daysUntilReadyMin,
   daysUntilReadyMax,
 }: {

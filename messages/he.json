@@ -6,7 +6,10 @@
   "nav": {
     "appName": "תכנון וניטור גינה",
     "seedBank": "מאגר זרעים",
-    "settings": "הגדרות"
+    "settings": "הגדרות",
+    "dashboard": "לוח בקרה",
+    "trays": "מגשים",
+    "gardenPlan": "תכנון גינה"
   },
   "common": {
     "cancel": "ביטול",
@@ -315,12 +318,10 @@
     "toastReadError": "לא ניתן היה לקרוא את הקובץ"
   },
   "garden": {
-    "navLink": "תכנון גינה",
     "listTitle": "תוכניות גינה",
     "newGarden": "גינה חדשה",
     "emptyTitle": "עדיין אין גינות.",
     "emptyDescription": "צרו גינה כדי להתחיל למפות ערוגות, עצים וחשיפה לשמש.",
-    "backToStarters": "חזרה לשתילים",
     "backToGardens": "חזרה לתוכניות הגינה",
     "deleteAriaLabel": "מחיקת גינה",
     "deleteTitle": "למחוק את הגינה הזו?",
@@ -403,11 +404,43 @@
     "toastOverlayError": "לא ניתן היה לעדכן את תמונת התוכנית"
   },
   "settings": {
-    "backToStarters": "חזרה לשתילים",
     "title": "הגדרות",
     "languageLabel": "שפה",
     "english": "English",
     "hebrew": "עברית",
     "saveError": "לא ניתן לשמור את בחירת השפה"
+  },
+  "dashboard": {
+    "title": "לוח בקרה",
+    "startersInTrays": "שתילים במגשים",
+    "ofTotal": "מתוך {total} במעקב",
+    "readyToTransplant": "מוכנים להשתלה",
+    "plusThisWeek": "+{count} נוספים השבוע",
+    "inGround": "באדמה",
+    "harvestedCount": "{count} נקטפו",
+    "trays": "מגשים",
+    "cellsFilled": "{filled} מתוך {cells} תאים מלאים",
+    "byStatus": "שתילים לפי סטטוס",
+    "goToTrays": "מגשים",
+    "noStarters": "אין שתילים עדיין.",
+    "nextToTransplant": "הבאים בתור להשתלה",
+    "fullSchedule": "לוח זמנים מלא",
+    "nothingScheduled": "אין עדיין נתוני זמן השתלה.",
+    "gardensTitle": "גינות",
+    "goToGarden": "תכניות גינה",
+    "noGardens": "עדיין לא מופו גינות.",
+    "totalArea": "שטח כולל",
+    "noBoundary": "אין גבול",
+    "vegetablePlots": "{count, plural, one {ערוגת ירקות אחת} other {# ערוגות ירקות}}",
+    "greenPatches": "שטחים ירוקים",
+    "treesLabel": "עצים",
+    "areaM2": "{value} מ״ר",
+    "recentGrowth": "יומן גידול אחרון",
+    "noGrowthEntries": "עדיין לא נרשמו רשומות גידול.",
+    "heightCm": "{value} ס״מ",
+    "seedBankTitle": "בנק זרעים",
+    "goToSeedBank": "בנק זרעים",
+    "seedTypes": "סוגי זרעים",
+    "missingMetadata": "חסר מידע על הזרע"
   }
 }

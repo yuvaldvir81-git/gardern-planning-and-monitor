@@ -38,7 +38,7 @@ Adding an entry with a `stage` also updates the parent starter's `status`.
 Per-user bank of unique seed/variety names, unique on `(user_id, name)`. Every
 starter-creation path (manual add/edit, table import, tray import/edit) upserts into
 this table via `ensureSeedTypes()` — see
-[`src/app/starters/seed-types/actions.ts`](../src/app/starters/seed-types/actions.ts).
+[`src/app/(app)/starters/seed-types/actions.ts`](<../src/app/(app)/starters/seed-types/actions.ts>).
 The metadata columns are nullable, filled either by the seed metadata agent or by
 hand on `/starters/seeds` (see
 [FEATURES.md](./FEATURES.md#seed-metadata-agent)):
@@ -84,7 +84,7 @@ holds every drawn shape, `on delete cascade` on `garden_id`.
 
 Sun exposure results aren't persisted — they're computed on demand from the current
 shapes (`computeGardenSunExposure()` in
-[`src/app/garden/actions.ts`](../src/app/garden/actions.ts)) since they're cheap to
+[`src/app/(app)/garden/actions.ts`](<../src/app/(app)/garden/actions.ts>)) since they're cheap to
 recompute and would otherwise go stale every time a shape moves.
 
 ## Why not the `xlsx` package
